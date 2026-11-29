@@ -1,0 +1,55 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "TFX",
+  "wikidata": "Q7670136",
+  "system": "PC (DOS)",
+  "type": "recomp",
+  "original": {
+    "revision": "TFX 2.0, Ocean's CD edition, patched (TFX.DAT, DID.DAT, START.EXE); optional CUE/BIN image of the CD for its music"
+  },
+  "project": "TFX Enhanced",
+  "status": "released",
+  "targets": [
+    "Windows",
+    "macOS"
+  ],
+  "approach": "The original DOS program translated into a native game core, run by the project's own host with no DOS emulator",
+  "maintainers": [
+    {
+      "name": "Onur BUYUKCAGLAR",
+      "link": "https://github.com/Buyukcaglar"
+    }
+  ],
+  "links": [
+    {
+      "label": "PlayPorted",
+      "url": "https://playported.com/ports/2626-tfx/"
+    },
+    {
+      "label": "RecompLauncher",
+      "url": "https://recomplauncher.com"
+    },
+    {
+      "label": "RecompStore developer page",
+      "url": "https://recompstore.com/dev/buyukcaglar"
+    }
+  ],
+  "launchers": [
+    {
+      "path": "recomplauncher.json",
+      "format": "RecompLauncher"
+    },
+    {
+      "path": "launcher/launcher.json",
+      "format": "sp00nznet recomp-launcher"
+    }
+  ],
+  "tags": [
+    "digital-image-design",
+    "ocean",
+    "flight-simulator",
+    "dos",
+    "1993"
+  ],
+  "notes": "v0.1: Windows x64 and macOS. Adds things the original never had, such as full screen, scaling modes, Enhanced 3D and CD music from your CD image. This repository publishes the host code, file formats (zip, FLAC, CHD, CUE/BIN) and their tests; the translated game core is not published."
+}

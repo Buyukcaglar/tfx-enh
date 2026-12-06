@@ -2,6 +2,7 @@
 
 #include "config/cfg.h"
 #include "present.h"
+#include "profile.h"
 #include "settings.h"
 
 #include <stdio.h>
@@ -77,7 +78,8 @@ static void describe(tfx_mac_session *s) {
     uint32_t n = tfx_mac_size(&s->files, "TFX.CFG");
     int ok = n && n < sizeof text && tfx_mac_read(&s->files, "TFX.CFG", (uint8_t *)text, n);
     memset(&g, 0, sizeof g);
-    tfx_game_cfg_parse(&g, ok ? text : NULL, ok ? n : 0);
+    /* (MUSIC 3 is ADLIB's own in 2.05: its TFX.DAT, profile.h) */
+    tfx_game_cfg_parse_release(&g, ok ? text : NULL, ok ? n : 0, tfx_mac_size(&s->files, "TFX.DAT") == 1032503u);
     char d[400];
     /* (the parse forces MUSIC 1, its state 0, for SOUNDFX 1 without music) */
     tfx_mac_sound_describe(g.soundfx, g.music_state == 0 ? 0 : g.music, s->cd != NULL, d, sizeof d);
@@ -100,7 +102,9 @@ int tfx_mac_session_start(tfx_mac_session *s, const char *root, const char *stor
                   .getenv = h_getenv, .audio_port = h_audio_port, .pcm = h_pcm, .print = h_print, .diag = h_diag};
     if (s->cd)
         h.cd_track = h_cd_track, h.cd_play = h_cd_play, h.cd_stop = h_cd_stop, h.cd_heard = h_cd_heard;
-    static const char *argv[] = {"TFX.EXE", "cd_demo"};
+    static const char *argv[2] = {"TFX.EXE"};
+    /* (TFX.BAT's script: 2.05's "start tfx", by its TFX.DAT; profile.h) */
+    argv[1] = tfx_mac_release_script(tfx_mac_size(&s->files, "TFX.DAT") == 1032503u);
     tfx_config cfg = {2, argv};
     s->core = tfx_create(&h, &cfg);
     return s->core != NULL;

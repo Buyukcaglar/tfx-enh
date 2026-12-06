@@ -280,7 +280,8 @@ static int subframe(br *b, int32_t *x, int n, int bps) {
                     x[i] = rs(b, raw);
             } else
                 for (; i < end && !b->bad; i++) {
-                    uint32_t u = read_unary(b) << k | rb(b, k);
+                    uint32_t q = read_unary(b); /* (first: the order of a | b's reads is unspecified) */
+                    uint32_t u = q << k | rb(b, k);
                     x[i] = (int32_t)(u >> 1) ^ -(int32_t)(u & 1);
                 }
         }
@@ -305,7 +306,8 @@ size_t tfx_flac_decode(const uint8_t *in, size_t len, int16_t *pcm, int n) {
     int made = 0, ok = a != NULL;
     while (ok && made < n) {
         size_t start = b.at >> 3;
-        if ((rb(&b, 15) != 0x7ffc) | rb(&b, 1)) { /* (the sync code; a fixed block size) */
+        uint32_t sync = rb(&b, 15), variable = rb(&b, 1); /* (in order: the sync code, then the block size's kind) */
+        if (sync != 0x7ffc || variable) { /* (a fixed block size only) */
             ok = 0;
             break;
         }

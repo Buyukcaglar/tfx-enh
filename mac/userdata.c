@@ -70,7 +70,8 @@ int tfx_mac_user_flow_load(tfx_mac_user_flow *fl, const tfx_mac_files *f) {
     static uint8_t script[1 << 20];
     size_t len = 0;
     static tfx_par par;
-    if (tfx_res_load(&r, TFX_MAC_DID "\\cd_demo.par", script, sizeof script, &len) == TFX_RES_OK &&
+    if ((tfx_res_load(&r, TFX_MAC_DID "\\cd_demo.par", script, sizeof script, &len) == TFX_RES_OK ||
+         tfx_res_load(&r, TFX_MAC_DID "\\tfx.par", script, sizeof script, &len) == TFX_RES_OK) &&
         tfx_par_parse(&par, script, len) == TFX_PAR_OK && par.flows <= 64) {
         for (int i = 0; i < TFX_PILOT_VARS; i++) /* (slots past the variables: numbers) */
             fl->layout.is_string[i] = i < par.vars && par.var_type[i] != 0;

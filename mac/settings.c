@@ -105,9 +105,8 @@ void tfx_mac_sound_describe(int soundfx, int music, int cd, char *out, size_t ca
                                       "Sound Blaster 16 effects, without its CSP chip's QSound processing (Q2.COM)",
                                       "UltraSound effects"};
     int fm = !music && soundfx == 1; /* (the game then sets up the AdLib's driver, silent: 0x135c0d) */
-    if (music == 3)
-        music = 1; /* (the game folds ADLIB to 1) */
     const char *m = fm           ? "no music (the game sets up the AdLib's driver, silent)"
+                    : music == 3 ? "AdLib music (OPL2, synthesized; version 2.05's ADLIB: never the CD's tracks)"
                     : music == 0 ? "no music"
                     : music == 1 ? (cd ? "AdLib music (OPL2, synthesized), in flight the CD's tracks"
                                        : "AdLib music (OPL2, synthesized)")

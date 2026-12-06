@@ -5,7 +5,7 @@
   "system": "PC (DOS)",
   "type": "recomp",
   "original": {
-    "revision": "TFX 2.0, Ocean's CD edition, patched (TFX.DAT, DID.DAT, START.EXE); optional CUE/BIN image of the CD for its music"
+    "revision": "TFX, Ocean's CD edition: version 2.0 patched to 2.01, or the later CD's version 2.05 (TFX.DAT, DID.DAT, START.EXE); optional CUE/BIN image of the CD for its music"
   },
   "project": "TFX Enhanced",
   "status": "released",
@@ -51,5 +51,5 @@
     "dos",
     "1993"
   ],
-  "notes": "v0.1: Windows x64 and macOS. Adds things the original never had, such as full screen, scaling modes, Enhanced 3D and CD music from your CD image. This repository publishes the host code, file formats (zip, FLAC, CHD, CUE/BIN) and their tests; the translated game core is not published."
+  "notes": "v1.1: Windows x64 (macOS app: v0.1). Supports TFX 2.0 (patched) and the later CD's 2.05. Adds things the original never had, such as full screen, scaling modes, Enhanced 3D and CD music from your CD image. This repository publishes the host code, file formats (zip, FLAC, CHD, CUE/BIN) and their tests; the translated game core is not published."
 }

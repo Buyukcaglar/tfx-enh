@@ -88,10 +88,20 @@ int tfx_mac_cd_open(tfx_mac_cd *cd, const char *cue_path) {
     return 1;
 }
 
-/* the release's table of contents (the user's image, M05): each track's
- * first sector, then the disc's length */
+/* the releases' tables of contents (the user's image, M05): each track's
+ * first sector, then the disc's length. The later CD (version 2.05) has
+ * the same 14 tracks of music; its data track is 143 sectors shorter. */
 static const int32_t OCEAN[] = {0,      19205,  41213,  62109,  85514,  105553, 127010, 148667,
                                 171628, 192812, 200404, 207996, 225937, 230921, 252026, 257010};
+static const int32_t OCEAN_205[] = {0,      19062,  41070,  61966,  85371,  105410, 126867, 148524,
+                                    171485, 192669, 200261, 207853, 225794, 230778, 251883, 256867};
+
+static int layout_is(const tfx_mac_cd *cd, const int32_t *toc, int n) {
+    for (int t = 1; t <= n + 1; t++)
+        if (cd->start[t] != toc[t - 1] || (t <= n && cd->audio[t] != (t > 1)))
+            return 0;
+    return 1;
+}
 
 int tfx_mac_cd_profile(tfx_mac_cd *cd) {
     int n = (int)(sizeof OCEAN / sizeof OCEAN[0]) - 1;
@@ -100,10 +110,13 @@ int tfx_mac_cd_profile(tfx_mac_cd *cd) {
                  "This disc has %d tracks; TFX's CD (Ocean, 1995) has %d, so its music would not match", cd->tracks, n);
         return 0;
     }
+    if (layout_is(cd, OCEAN, n) || layout_is(cd, OCEAN_205, n))
+        return 1;
     for (int t = 1; t <= n + 1; t++)
         if (cd->start[t] != OCEAN[t - 1] || (t <= n && cd->audio[t] != (t > 1))) {
             snprintf(cd->error, sizeof cd->error,
-                     "This disc's %s differs from TFX's CD (Ocean, 1995): sector %d, expected %d",
+                     "This disc's %s differs from TFX's CD (Ocean, 1995, or the later version 2.05): sector %d, "
+                     "expected %d",
                      t <= n ? "track layout" : "length", cd->start[t], OCEAN[t - 1]);
             return 0;
         }

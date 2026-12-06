@@ -6,7 +6,7 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Your installed folder of TFX version 2.0 (Ocean's CD edition): the folder that holds TFX.DAT and DID.DAT.",
+      "label": "Your installed folder of TFX (Ocean's CD edition, version 2.0 with its patch, or the later CD's version 2.05): the folder that holds TFX.DAT and DID.DAT.",
       "formats": [
         {
           "type": "folder"
@@ -135,7 +135,7 @@
     }
   ],
   "exit_codes": {
-    "1": "It stopped: your game folder may be another edition of TFX. This needs version 2.0, Ocean's CD edition.",
+    "1": "It stopped: your game folder may be another edition of TFX. This needs Ocean's CD edition, version 2.0 (patched) or 2.05.",
     "2": "It couldn't start: your game folder is incomplete. Pick your game folder again on the game's page.",
     "3": "It couldn't start: the game folder or the place for its saves couldn't be used. Pick your game folder again on the game's page."
   },

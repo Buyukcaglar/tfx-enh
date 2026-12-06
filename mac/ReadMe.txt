@@ -1,8 +1,9 @@
 TFX for macOS
 
 Requirements: macOS 11 or later, on Apple silicon or Intel (one universal
-application), and your own copy of TFX: the Ocean CD edition (1995),
-installed. TFX.app contains none of the game's files.
+application), and your own copy of TFX, installed: the Ocean CD edition,
+version 2.0 (with its patch, 2.01), or the later CD's version 2.05.
+TFX.app contains none of the game's files.
 
 First start
 - A released TFX.app is signed with a Developer ID and notarized by
@@ -10,8 +11,9 @@ First start
   signed ad hoc; the first time, Control-click it and choose Open (or
   allow it in System Settings > Privacy & Security > Open Anyway).
 - TFX asks for the game folder: the installed TFX folder, the one with
-  DID.DAT, TFX.DAT and START.EXE. It checks that it is the supported
-  release and says precisely what is wrong if it is not. The folder is
+  DID.DAT, TFX.DAT and START.EXE. It checks that it is a supported
+  release (2.01 or 2.05), plays it as that release, and says precisely
+  what is wrong if it is not. The folder is
   only read, never changed. File > Choose Game Folder (Command-O) picks
   another at any time.
 - TFX keeps its own compressed copy of the game's files

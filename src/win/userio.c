@@ -12,7 +12,9 @@
 #include "formats/resource.h"
 #include "host/userfiles.h"
 
-#define SCRIPT_PATH "C:\\TFX\\cd_demo.par"
+/* the flow script: 2.01's cd_demo.par, 2.05's tfx.par (whichever the
+ * folder's archive holds: host/profile.h) */
+static const char *const SCRIPT_PATHS[] = {"C:\\TFX\\cd_demo.par", "C:\\TFX\\tfx.par"};
 
 /* a whole file by its Windows path; NULL missing or unreadable */
 static uint8_t *slurp(const wchar_t *path, size_t *len) {
@@ -77,16 +79,21 @@ static tfx_par *load_script(const tfx_win_content *c, uint8_t **bytes) {
     uint8_t *did_bytes = tfx_win_content_game_load(c, "C:\\TFX\\DID.DAT", &did_len);
     tfx_did *did = malloc(sizeof *did);
     tfx_did_record rec;
-    if (did_bytes && did && tfx_did_open(did, did_bytes, did_len) == TFX_DID_OK &&
-        tfx_did_lookup(did, SCRIPT_PATH, "C:\\TFX", &rec) == TFX_DID_OK) {
-        tfx_resources r = {did, "C:\\TFX", {no_loose, NULL}, 0, 0};
-        uint32_t size = tfx_res_size(&r, SCRIPT_PATH);
-        size_t got;
-        if (size && (*bytes = malloc(size)) && tfx_res_load(&r, SCRIPT_PATH, *bytes, size, &got) == TFX_RES_OK)
-            n = (uint32_t)got;
-    } else if ((n = tfx_win_content_size((void *)c, SCRIPT_PATH)) && (*bytes = malloc(n)) &&
-               !tfx_win_content_read((void *)c, SCRIPT_PATH, *bytes, n))
-        n = 0;
+    int open = did_bytes && did && tfx_did_open(did, did_bytes, did_len) == TFX_DID_OK;
+    for (size_t k = 0; k < sizeof SCRIPT_PATHS / sizeof SCRIPT_PATHS[0] && !n; k++) {
+        const char *path = SCRIPT_PATHS[k];
+        if (open && tfx_did_lookup(did, path, "C:\\TFX", &rec) == TFX_DID_OK) {
+            tfx_resources r = {did, "C:\\TFX", {no_loose, NULL}, 0, 0};
+            uint32_t size = tfx_res_size(&r, path);
+            size_t got;
+            if (size && (*bytes = malloc(size)) && tfx_res_load(&r, path, *bytes, size, &got) == TFX_RES_OK)
+                n = (uint32_t)got;
+        } else if ((n = tfx_win_content_size((void *)c, path)) && (*bytes = malloc(n)) &&
+                   !tfx_win_content_read((void *)c, path, *bytes, n))
+            n = 0;
+        if (!n)
+            free(*bytes), *bytes = NULL;
+    }
     free(did);
     free(did_bytes);
     tfx_par *p = malloc(sizeof *p);

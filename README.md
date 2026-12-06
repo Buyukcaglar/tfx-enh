@@ -24,8 +24,8 @@ either way.
 
 - **[RecompLauncher](https://recomplauncher.com)**: install TFX Enhanced
   there (it takes the latest release), pick your game folder once and press
-  Play. The folder is your installed TFX 2.0 (Ocean's CD edition), the one
-  that holds `TFX.DAT` and `DID.DAT`; Play starts `tfx.exe --game <folder>`.
+  Play. The folder is your installed TFX (Ocean's CD edition, 2.0 or the
+  later CD's 2.05), the one that holds `TFX.DAT` and `DID.DAT`; Play starts `tfx.exe --game <folder>`.
   Full screen, scaling and Enhanced 3D are settings on the game's page.
   Pilots and settings are in `SAVE\` beside the program, and the page opens
   that folder. On a Mac (the macOS zip of 26 November 2026 or later) Play
@@ -75,10 +75,15 @@ the settings and every command-line option.
 ## What you need
 
 - Windows 10 or 11, 64-bit.
-- Your installed TFX, version 2.0 (the CD edition, patched): its folder
-  holds `TFX.DAT`, `DID.DAT` and `START.EXE`. The program checks the folder
-  and tells you exactly what is missing or different.
-- Optional: the TFX CD as a CUE/BIN image, for the CD music.
+- Your installed TFX, from either CD:
+  - **version 2.0** (the first CD, patched to 2.01 with its update), or
+  - **version 2.05** (the later CD, as installed from it; since 1.1).
+
+  Its folder holds `TFX.DAT`, `DID.DAT` and `START.EXE`. The program checks
+  the folder, recognises the version, plays it as that version (2.05's own
+  changes included, such as its fuel use and its AdLib music setting), and
+  tells you exactly what is missing or different.
+- Optional: the TFX CD as a CUE/BIN image, for the CD music (either CD).
 
 ## This repository
 

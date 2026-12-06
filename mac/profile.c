@@ -34,6 +34,39 @@ static const struct known {
     {"WAYTXT\\COL", 2, "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6", 0},
 };
 
+/* the later CD's installation, version 2.05 (src/host/profile.c: the
+ * files of its DISK1.DAT and its DID.DAT; no UPDATE.DOC) */
+static const struct known V205[] = {
+    {"DID.DAT", 11509643, "e62a4b372a9a4b2d4c881a4ea6ec6b132e8db62f83d5f7e45ba05b772ffbee40", 1},
+    {"TFX.DAT", 1032503, "2cc41a39fa95a2c9fd883c4220d7bdd9cca00c543c89b019eb270763f59d1d9a", 1},
+    {"START.EXE", 36288, "c5a60c7791c971a872aaed1e19ef2638aab0b21eb1e039907b8d64eb8f8980d6", 1},
+    {"CONFIG.EXE", 282334, "eaccf8f6d05f7a5dbf27e836cc10c6561c381334aa1339615e09b6c7fbff90be", 0},
+    {"GUS.COM", 23376, "dc8abddfd7deee6e25f3e625708684209a408420c74e3ae1c403e0d4d47a5925", 0},
+    {"MISSIONS\\MISS830.MIS", 696, "98d26d4b42af77a6cb58c952a96b7f132c585c3ac484e98fd9d1142f20374173", 0},
+    {"Q2.COM", 14750, "24d626ce3a436296cd4cbfeb4123c8eb0b26765cb73f6678346512fb064edbbf", 0},
+    {"README.TXT", 2539, "2a77149174235c2bd3962d4224c7d674354b2e0d11441e0a4a035b34abd96c96", 0},
+    {"TFX.ADV", 258, "6482c2a00ceec44eec11ad908421c22744278fdd23a2ba5aed825d5804849a16", 0},
+    {"TFX.BAT", 11, "b4772884d13924676f82fea2d80f5374f80c4b1aaa6c2e76dc68313dabdfdc68", 0},
+    {"TFX.MK1", 924, "b20e0124d3810827f77bf0648cd0926e80b2d87473c893db435b3a91fc1bb139", 0},
+    {"TFXMK1.TXT", 330, "c153c249c0361ca37d089e4e0c528c1ba5bc0e6882cdcc6277c3b96d670dad89", 0},
+    {"TUNES\\INTRO.ADL", 8639, "17c3c16fe2e84d2d5c660e7c598a48cb0f6c1b4655f9034f7bd25b09d8d8d92f", 0},
+    {"TUNES\\INTRO.RLD", 11217, "f8ce712588cb2e44b4f3c1241e32c274067a804774edd5e979543c03a1bedf17", 0},
+    {"TUNES\\INTRO.SCC", 8515, "31da35289ebf7b04ece0bc94cbcd650c148d8edbb7fb5e1f2bcf72b1ae79564d", 0},
+    {"WAYBIN\\COL", 2, "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6", 0},
+    {"WAYTXT\\COL", 2, "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6", 0},
+};
+
+static const struct release {
+    const struct known *files;
+    size_t n;
+    const char *name, *script;
+} RELEASES[2] = {
+    {KNOWN, sizeof KNOWN / sizeof KNOWN[0], "TFX, Ocean CD edition (1995)", "cd_demo"},
+    {V205, sizeof V205 / sizeof V205[0], "TFX version 2.05, the later CD (1994)", "tfx"},
+};
+
+const char *tfx_mac_release_script(int release) { return RELEASES[release == 1].script; }
+
 int tfx_mac_sha256_file(const char *path, char hex[65]) {
     FILE *f = fopen(path, "rb");
     if (!f)
@@ -80,8 +113,14 @@ typedef int (*probe_fn)(void *ctx, const char *dos, long long *size, char hex[65
 
 static int check(probe_fn probe, void *ctx, tfx_mac_profile *p) {
     char text[1024];
-    for (size_t i = 0; i < sizeof KNOWN / sizeof KNOWN[0]; i++) {
-        const struct known *k = &KNOWN[i];
+    /* the release: the one whose TFX.DAT the folder's is (2.01's list when neither) */
+    long long tsize = 0;
+    char thex[65] = "";
+    if (probe(ctx, "TFX.DAT", &tsize, thex) && tsize == V205[1].size && !strcmp(thex, V205[1].sha256))
+        p->release = 1;
+    const struct release *rel = &RELEASES[p->release];
+    for (size_t i = 0; i < rel->n; i++) {
+        const struct known *k = &rel->files[i];
         long long size = 0;
         char hex[65] = "";
         if (!probe(ctx, k->dos, &size, hex)) {
@@ -110,9 +149,9 @@ static int check(probe_fn probe, void *ctx, tfx_mac_profile *p) {
             p->differ++;
             if (k->required) {
                 snprintf(text, sizeof text,
-                         "%s differs from the supported release (TFX, Ocean CD edition 1995: %lld bytes, SHA-256 "
-                         "%.16s...; this file has %lld bytes). Other editions and modified files are not supported.",
-                         k->dos, k->size, k->sha256, size);
+                         "%s differs from the supported release (%s: %lld bytes, SHA-256 %.16s...; this file has "
+                         "%lld bytes). Other editions and modified files are not supported.",
+                         k->dos, rel->name, k->size, k->sha256, size);
                 fail(p, TFX_MAC_UNSUPPORTED, text);
             }
             continue;
@@ -120,7 +159,7 @@ static int check(probe_fn probe, void *ctx, tfx_mac_profile *p) {
         p->matched++;
     }
     if (p->status == TFX_MAC_BASELINE)
-        snprintf(p->edition, sizeof p->edition, "TFX, Ocean CD edition (1995)");
+        snprintf(p->edition, sizeof p->edition, "%s", rel->name);
     return p->status == TFX_MAC_BASELINE;
 }
 

@@ -10,12 +10,14 @@ own keys, use the game's manual: they are exactly as under DOS.
 You need:
 
 - **Windows 10 or 11, 64-bit.**
-- **Your installed TFX folder**, version 2.0 (Ocean's CD edition, with its
-  patch), the folder you ran `TFX.BAT` from under DOS. The files that
+- **Your installed TFX folder**, from either of Ocean's CDs: version 2.0
+  (the first CD, with its patch to 2.01) or version 2.05 (the later CD, as
+  installed from it; supported since 1.1). It is the folder you ran
+  `TFX.BAT` from under DOS. The files that
   matter are `TFX.DAT`, `DID.DAT` and `START.EXE`, plus `TUNES\`,
   `MISSIONS\MISS830.MIS`, `WAYBIN\COL`, `WAYTXT\COL` and `TFX.CFG`.
-- **Optional, for the CD music:** the TFX CD as a **CUE/BIN image** (a
-  `.cue` sheet with its `.bin` file). Without it the game plays its
+- **Optional, for the CD music:** the TFX CD (either one) as a **CUE/BIN
+  image** (a `.cue` sheet with its `.bin` file). Without it the game plays its
   synthesized music only.
 
 TFX Enhanced never changes, moves or deletes any of these files; it only
@@ -44,8 +46,9 @@ does not contain or download the game.
 
 1. **Choose your TFX folder.** The program asks for the folder of your
    installed TFX (it skips the question when `tfx.exe` sits in that folder
-   itself). It checks the files and tells you if the folder is not the
-   supported version:
+   itself). It checks the files, recognises 2.0 or 2.05 and plays the game
+   as that version (2.05's own changes included), and tells you if the
+   folder is neither:
    - *incomplete* (a required file is missing): choose another folder;
    - *another edition* (the files differ): you may start anyway, at your
      own risk, or choose another folder.
@@ -122,7 +125,7 @@ alone.
 | DETAIL | LOW, MEDIUM, HIGH |
 | MODEL | ARCADE, SIMPLE, REALISTIC, MILITARY SPEC |
 | SOUNDFX | OFF, SOUND BLASTER, LAPC1, SB16 (QSOUND/CSP), GUS |
-| MUSIC | OFF; **SB/CD** (FM music, and the CD's tracks in flight); **LAPC1** (Roland MT-32 / LAPC-I); **ADLIB**; **SCC1** (Roland SCC-1 / General Standard) |
+| MUSIC | OFF; **SB/CD** (FM music, and the CD's tracks in flight); **LAPC1** (Roland MT-32 / LAPC-I); **ADLIB** (the same as SB/CD in 2.0; in 2.05 FM music, never the CD's tracks); **SCC1** (Roland SCC-1 / General Standard) |
 | STICK | NORMAL, FLIGHTSTICK PRO, THRUSTMASTER |
 | LANG | ENGLISH, FRANCAIS, DEUTSCH, ITALIA, ESPANA |
 

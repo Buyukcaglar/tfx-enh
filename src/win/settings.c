@@ -300,7 +300,8 @@ static const char *note_for(const tfx_config_settings *s) {
     case 1: return "MUSIC SB/CD: the AdLib tunes through the native OPL2; in flight the CD's tracks when its image is found.";
     case 2: return "MUSIC LAPC1: MT-32 music. Windows' synthesizer plays it with General MIDI sounds: name an MT-32 "
                    "(a device or an emulator's MIDI port) with --midi N.";
-    case 3: return "MUSIC ADLIB: kept as CONFIG keeps it; the game plays it as SB/CD.";
+    case 3: return "MUSIC ADLIB: version 2.05 plays the AdLib tunes, never the CD's tracks; version 2.0 plays it as "
+                   "SB/CD.";
     case 4: return "MUSIC SCC1: GS music through Windows' MIDI synthesizer (or the device --midi N names).";
     }
     return "MUSIC OFF.";

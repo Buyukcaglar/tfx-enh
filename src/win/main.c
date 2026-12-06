@@ -875,10 +875,14 @@ static int p_stream(void *ctx, const char *path, void (*add)(void *sink, const v
     return 1;
 }
 
+/* the release the folder's TFX.DAT is (profile.h): its flow script starts the game */
+static tfx_profile_release folder_release;
+
 static tfx_profile_verdict check_folder(char *text, size_t cap) {
     tfx_profile_io io = {&A.content, p_size, p_stream};
     tfx_profile_report r;
     tfx_profile_check(&io, &r);
+    folder_release = r.release;
     size_t at = (size_t)snprintf(text, cap, "%s\r\n\r\n", tfx_profile_verdict_text(r.verdict));
     for (int i = 0; i < r.n && at < cap; i++) {
         char line[200];
@@ -1004,7 +1008,8 @@ static tfx *start_game(void) {
         if (tfx_win_audio_cd_image(A.audio))
             host.cd_track = h_cd_track, host.cd_play = h_cd_play, host.cd_stop = h_cd_stop, host.cd_heard = h_cd_heard;
     }
-    static const char *game_argv[] = {"TFX.EXE", "cd_demo"};
+    static const char *game_argv[2] = {"TFX.EXE"};
+    game_argv[1] = tfx_profile_release_script(folder_release); /* (TFX.BAT's "start cd_demo", 2.05's "start tfx") */
     tfx_config cfg = {2, game_argv};
     return tfx_create(&host, &cfg);
 }
@@ -1376,6 +1381,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show_cmd)
     if (soundp)
         A.sound_log = _wfopen(soundp, L"w");
     logf_line("host", tfx_profile_verdict_text(verdict));
+    logf_line("host", tfx_profile_release_name(folder_release));
     if (packing && !zipped) { /* the folder's game files into GAME\TFX.ZIP (once; again when they differ) */
         pack_job j = {folder, zip_path, ""};
         int ok = tfx_win_file_size(zip_path) > 0 && tfx_win_pack_zip_matches(folder, zip_path);
@@ -1493,7 +1499,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show_cmd)
             set_fullscreen(1);
     }
 
-    /* the game: TFX.BAT's "start cd_demo" in C:\TFX */
+    /* the game: TFX.BAT's "start cd_demo" (2.05: "start tfx") in C:\TFX */
     A.game = start_game();
     if (!A.game) {
         fail(L"The game could not start (no memory).", console);

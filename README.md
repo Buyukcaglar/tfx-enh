@@ -32,12 +32,11 @@ either way.
   starts `TFX.app` the same way; there the pilots and settings are in
   `~/Library/Application Support/TFX/Game`.
 - **[sp00nznet's recomp-launcher](https://github.com/sp00nznet/recomp-launcher)**
-  (Windows): from the next tagged version on, the release carries
-  `TFX-Enhanced-Installer-windows-x64.exe`. It finds or asks for your game
-  folder, downloads this project's latest Windows release and shows a Play
-  button. Until then, `launcher\setup.ps1 -Game "<folder>"`, run by hand
-  from a copy of this repository, does the same and leaves
-  `TFX (recomp).cmd` in the repository's root.
+  (Windows): the launcher reads `launcher/launcher.json`; its setup
+  (`launcher\setup.ps1 -Game "<folder>"`, also usable by hand from a copy
+  of this repository) downloads this project's latest Windows release and
+  leaves `TFX (recomp).cmd` in the repository's root. The releases carry
+  no installers: the launchers' JSON files are all they need.
 
 ## Enhanced 3D on the fly
 
@@ -99,7 +98,6 @@ The source published here is the project's own code around the game:
 | `tests/test_pack.c` | tests of the file formats (deflate, FLAC, zip, CHD) |
 | `recomplauncher.json` | what RecompLauncher reads: the game folder to pick, how Play starts the program, the settings, the saves folder; a copy is in every release archive |
 | `launcher/` | `launcher.json` and `setup.ps1` for sp00nznet's recomp-launcher: the setup downloads the latest Windows release and writes `TFX (recomp).cmd` |
-| `.github/workflows/installer.yml` | builds that launcher's installer; a `v*` tag attaches it to the tag's release |
 
 The game core itself, a translation of the original program, is **not**
 published, so the full program does not build from this repository; the

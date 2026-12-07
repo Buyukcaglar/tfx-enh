@@ -630,7 +630,8 @@ static void work_progress(void *ctx, unsigned done, unsigned total) {
         return NO;
     }
     _cdPath = path;
-    log_line([NSString stringWithFormat:@"CD copy %@: TFX, Ocean CD (1995), %d tracks", path, _cd.tracks]);
+    log_line([NSString stringWithFormat:@"CD copy %@: TFX, %s, %d tracks", path,
+                                           _cd.start[_cd.tracks + 1] == 256867 ? "the later CD (1994)" : "Ocean CD (1995)", _cd.tracks]);
     return YES;
 }
 
@@ -692,7 +693,8 @@ static void work_progress(void *ctx, unsigned done, unsigned total) {
         return NO;
     }
     _cdPath = path;
-    log_line([NSString stringWithFormat:@"CD image %@: TFX, Ocean CD (1995), %d tracks", path, _cd.tracks]);
+    log_line([NSString stringWithFormat:@"CD image %@: TFX, %s, %d tracks", path,
+                                           _cd.start[_cd.tracks + 1] == 256867 ? "the later CD (1994)" : "Ocean CD (1995)", _cd.tracks]);
     if (!_copies || ![self packCD:path] || [self useCDCopy])
         return YES; /* (the image itself, or its copy) */
     if (tfx_mac_cd_open(&_cd, path.fileSystemRepresentation) && tfx_mac_cd_profile(&_cd)) {

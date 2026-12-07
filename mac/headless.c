@@ -166,6 +166,8 @@ int main(int argc, char **argv) {
             return 3;
         }
         s.cd = &cd;
+        if (audio)
+            mix.cd = &cd; /* (the CD in the mix, as in the app) */
     }
     FILE *wav = audio && wav_path ? fopen(wav_path, "wb") : NULL;
     if (wav)

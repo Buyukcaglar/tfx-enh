@@ -51,5 +51,5 @@
     "dos",
     "1993"
   ],
-  "notes": "v1.2: Windows x64 (macOS app: v1.1). Supports TFX 2.0 (patched) and the later CD's 2.05. Adds things the original never had, such as full screen, scaling modes, Enhanced 3D and CD music from your CD image. This repository publishes the host code, file formats (zip, FLAC, CHD, CUE/BIN) and their tests; the translated game core is not published."
+  "notes": "v1.2: Windows x64 and macOS. Supports TFX 2.0 (patched) and the later CD's 2.05. Adds things the original never had, such as full screen, scaling modes, Enhanced 3D and CD music from your CD image. This repository publishes the host code, file formats (zip, FLAC, CHD, CUE/BIN) and their tests; the translated game core is not published."
 }

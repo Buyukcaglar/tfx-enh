@@ -504,7 +504,7 @@ int tfx_win_message_box(HWND owner, const wchar_t *text, const wchar_t *caption,
  * the icon, the user's two lines, the link (the project's repository,
  * opened in the default browser), the licence of the program's own code
  * with the note that the original game is not part of it, and OK. */
-#define TFX_VERSION L"1.1" /* (the macOS bundle's short version) */
+#define TFX_VERSION L"1.2" /* (the macOS bundle's short version) */
 #define ID_ABOUT_ICON 201
 #define ID_ABOUT_LINK 202
 #define ID_ABOUT_LICENSE 203

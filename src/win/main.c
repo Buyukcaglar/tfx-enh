@@ -59,6 +59,7 @@
  *                     settings script FILE (as --settings --auto FILE)
  *   dump FILE         the frame's 64000 indices, then its 768 DAC values
  *   peek ADDR N FILE  N bytes of the game image at ADDR (hex), for diagnosis
+ *   poke ADDR HEX     the bytes HEX (hex pairs) written at ADDR (hex), for diagnosis
  *   size W H          the window's client area W x H (windowed)
  *   full 0|1          fullscreen off, on
  *   scale MODE        aspect, integer, stretch, square
@@ -828,6 +829,13 @@ static void run_script(void) {
             if (o) {
                 fwrite(tfx_core_at(tfx_api_core(A.game), (uint32_t)a1), 1, (size_t)a2, o);
                 fclose(o);
+            }
+        } else if (!strcmp(cmd, "poke") && sscanf(arg, "%x %399s", &a1, path) == 2) {
+            /* (hex bytes written into the game image, for diagnosis) */
+            uint8_t *at = tfx_core_at(tfx_api_core(A.game), (uint32_t)a1);
+            for (const char *x = path; x[0] && x[1]; x += 2) {
+                char b[3] = {x[0], x[1], 0};
+                *at++ = (uint8_t)strtoul(b, NULL, 16);
             }
         } else if (!strcmp(cmd, "size") && sscanf(arg, "%d %d", &a1, &a2) == 2) {
             RECT r = {0, 0, a1, a2};
